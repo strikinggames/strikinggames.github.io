@@ -88,7 +88,7 @@
 <main>
     <section class="card">
         <h1>Privacy Policy for Hailspire</h1>
-        <p class="meta">Last updated: November 12, 2026</p>
+        <p class="meta">Last updated: December 5, 2026</p>
 
         <p>
             Hailspire is made by Striking Games. This policy explains what the game keeps on your phone and
@@ -96,10 +96,12 @@
         </p>
 
         <div class="note">
-            Striking Games runs no server and receives nothing that identifies you. Google gives us only totals
-            (installs, ad earnings) and crash reports with the phone model and Android version, never your name or
-            account. Hailspire has no accounts of its own, no in-app purchases and no analytics, and you can play
-            without signing in to anything. If you email us, we use your address only to reply.
+            Striking Games runs no server and never receives your name, email or account. Google gives us totals
+            (installs, ad earnings), crash reports with the phone model and Android version, and, through Google
+            Analytics for Firebase, reports of how the game is played (the levels and runs you play and how they end,
+            coins, the ads offered, watched and shown, your taps on SHARE and RATE and your answers to the game's cards,
+            and a few settings), tied to a random ID for each install, not to you (section 3). Hailspire has no accounts of its own and no in-app purchases, and you can play without
+            signing in to anything. If you email us, we use your address only to reply.
         </div>
 
         <h2>1. What the Game Keeps on Your Phone</h2>
@@ -107,7 +109,8 @@
             Your progress, coins and settings are saved in the game's own storage on your phone, with a few small
             things the game uses itself: your phone's model name, graphics chip and screen resolution (so that a
             save moved to a new phone starts with fresh settings, and the game remembers which graphics settings run
-            smoothly on this phone), how many ads you watched today, whether you turned reminders and Play Games on, and,
+            smoothly on this phone), how many ads you watched today, whether you turned reminders and Play Games on (whether each is on is also
+            part of the analytics in section 3), and,
             only while reminders are on, the times of day your last 14 sessions started (to pick a good time for a
             reminder). Uninstalling the game deletes all of it from the phone.
         </p>
@@ -134,7 +137,43 @@
             teens.
         </p>
 
-        <h2>3. Google Play Games</h2>
+        <h2>3. Analytics (Google Analytics for Firebase)</h2>
+        <p>
+            The game uses Google Analytics for Firebase to learn how it is played. It sends:
+        </p>
+        <ul>
+            <li>each level you start and how it ends (won, lost, left or restarted), with the level, its region, the
+                try, the stars, the score, the time it took and whether it was eased after earlier losses; how many
+                levels you have cleared; each region as it opens</li>
+            <li>the tutorial's start, its end and whether you skipped it</li>
+            <li>each Endless run: Sky or Ground, the map, how it ended, the score, kills, time, threat and whether ONE
+                MORE CHANCE was used</li>
+            <li>coins earned (and from what) and spent (and on what), the boosts you pick, and what you do after
+                losing a level (retry, hangar, map or home)</li>
+            <li>the rewarded ads offered to you, the ones you start and the reward or why there was none, and for every
+                ad shown (rewarded or banner) its kind and the value Google reports for it</li>
+            <li>achievements as you earn them, the daily patrol as you clear it, signing in to Play Games, your taps on
+                SHARE and RATE, and your answers to the rating card and the reminders card</li>
+            <li>milestones: levels cleared, days you played, minutes played, rewarded ads watched, ads shown and
+                sessions, each once when reached; and on every event, how many days since you installed the game</li>
+            <li>with each player: how many levels you have cleared, the furthest region, how many days you played,
+                the graphics tier the game chose for your phone, and whether Play Games and reminders are on</li>
+        </ul>
+        <p>
+            Firebase also collects, on its own, a random ID for this install of the game, your device's advertising
+            ID, your IP address (from which Google works out an approximate location such as your country or city),
+            your phone's model, Android version and language, the game's version, and when the game was first opened
+            and each session started and how long it lasted.
+        </p>
+        <p>
+            We use these reports to see where players get stuck or stop, to make the game better, and to measure the
+            ads that bring new players to Hailspire on Google Ads, which the reports are linked to. They show players
+            by their random ID, never by name. Analytics runs only in the game from Google Play, not in test copies.
+            Reinstalling the game gives it a new random ID, and you can reset or delete your advertising ID in
+            Android's settings.
+        </p>
+
+        <h2>4. Google Play Games</h2>
         <p>
             If you tap the trophy and sign in to Google Play Games, the game sends your scores to its leaderboards,
             unlocks its achievements, and keeps a copy of your progress and coins in Play Games so that another
@@ -145,7 +184,7 @@
             with it. This is handled by Google under your Google account.
         </p>
 
-        <h2>4. Reminders</h2>
+        <h2>5. Reminders</h2>
         <p>
             If you turn reminders on, the game schedules at most one quiet notification a day on your phone. The
             game asks you first, then Android asks for permission (Android 13 and later). The reminders themselves
@@ -153,27 +192,29 @@
             REMINDERS in the game's Settings, or in Android's settings.
         </p>
 
-        <h2>5. Backup</h2>
+        <h2>6. Backup</h2>
         <p>
             If Android's backup to your Google account is on, Android may back up the game's save (everything in
             section 1), and nothing else of the game, so that a new phone can restore your progress. That backup
             is handled by Google under your account and never reaches us.
         </p>
 
-        <h2>6. Permissions</h2>
+        <h2>7. Permissions</h2>
         <ul>
             <li>Internet and network state: ads and Google Play Games</li>
-            <li>Advertising ID: ads</li>
+            <li>Advertising ID: ads and analytics</li>
+            <li>Google Play install referrer: lets Google tell us which ad campaign, if any, a new install came from</li>
             <li>Notifications and starting after a restart: reminders</li>
             <li>Keeping the phone awake briefly and background work (wake lock, foreground service): used by
                 Google's ads library and the reminder scheduler</li>
             <li>Vibration: short ticks when you fire and press buttons (VIBRATION in Settings turns it off)</li>
         </ul>
 
-        <h2>7. Third-Party Services</h2>
+        <h2>8. Third-Party Services</h2>
         <ul>
             <li>Google AdMob, for ads</li>
             <li>Google User Messaging Platform, for ad consent and privacy choices</li>
+            <li>Google Analytics for Firebase, for the analytics in section 3</li>
             <li>Google Play Games Services, for leaderboards, achievements and saving your game to Play Games</li>
         </ul>
         <p>
@@ -185,61 +226,67 @@
             <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>
         </p>
 
-        <h2>8. Data Sharing and Sale</h2>
+        <h2>9. Data Sharing and Sale</h2>
         <p>
-            Striking Games never receives your personal information and does not sell it. The game's ads work by
-            letting Google, and the ad companies Google works with, collect the information in section 2 and use
-            it under Google's policies. Some US state laws count using it for personalised ads as "sharing". To
-            stop it, delete your advertising ID in Android's settings, or use PRIVACY CHOICES in the EU, the UK and
-            Switzerland.
+            Striking Games never receives your name or contact details and does not sell your information. The game's
+            ads work by letting Google, and the ad companies Google works with, collect the information in section 2
+            and use it under Google's policies. The analytics in section 3 are collected by Google for us and linked
+            to our Google Ads account to measure our own ad campaigns. Some US state laws count using information for
+            personalised ads, or for measuring ads, as "sharing". To stop it, delete your advertising ID in Android's
+            settings, or use PRIVACY CHOICES in the EU, the UK and Switzerland.
         </p>
 
-        <h2>9. How Long It Is Kept, and Deleting It</h2>
+        <h2>10. How Long It Is Kept, and Deleting It</h2>
         <p>
             The save stays on your phone until you uninstall the game. The Play Games copy and the Android backup
             stay in your Google account until you delete them: Play Games scores, achievements and the saved game
             in the Google Play Games settings, the backup in your Google account's backup settings (Google also
             removes a phone's backup after a period without use). Google keeps ad information as its privacy
-            policy says. Emails to us are kept only as long as needed to answer them. Google's services send
-            everything over encrypted connections. Striking Games holds no copy of any of it.
+            policy says, and the analytics records in section 3 for the retention period set in our Google Analytics
+            settings (14 months), then deletes them. Emails to us are kept only as long as needed to answer them. Google's services send
+            everything over encrypted connections. Striking Games holds no copy of any of it, only the analytics reports Google shows us.
         </p>
 
-        <h2>10. Your Rights (EU, UK, Switzerland)</h2>
+        <h2>11. Your Rights (EU, UK, Switzerland)</h2>
         <p>
             Striking Games, the developer of Hailspire, is responsible for this game; contact
             strikinggamesunity@gmail.com. In these regions the ads use your consent, given in Google's form, which
             you can change at any time with PRIVACY CHOICES. Play Games and backup run because you turn them on,
             and the save on your phone is needed to play. You can ask to see, correct or delete your data, object
-            to its use, and complain to your data protection authority. We hold no data about you, so for ads and
-            Play Games the quickest route is Google's own tools
+            to its use, and complain to your data protection authority. We hold no data that names you: the analytics
+            in section 3 (how you play, the ads shown, your taps on SHARE and RATE, your answers to the game's cards,
+            and the settings listed there) reach us only as reports under a random ID for each install. For ads and Play
+            Games the quickest route is Google's own tools
             (<a href="https://myaccount.google.com" target="_blank" rel="noopener noreferrer">myaccount.google.com</a>,
             <a href="https://myadcenter.google.com" target="_blank" rel="noopener noreferrer">myadcenter.google.com</a>);
             write to us and we'll help. Google may process this information in the United States and other
             countries, under the safeguards in its privacy policy.
         </p>
 
-        <h2>11. US State Privacy Laws</h2>
+        <h2>12. US State Privacy Laws</h2>
         <p>
             The information in section 2 (advertising ID, ad interactions, approximate location) is collected by
-            Google for ads. You can ask us what we hold (nothing) or to delete it, and opt out of its use for
-            personalised ads by deleting your advertising ID. We will never treat you differently for using these
+            Google for ads, and the information in section 3 by Google for our analytics and the measurement of our
+            ads. You can ask us what we hold (reports under a random ID, nothing that names you) or to delete it, and
+            opt out of its use for personalised ads and ad measurement by deleting your advertising ID. We will never treat you differently for using these
             rights.
         </p>
 
-        <h2>12. Children</h2>
+        <h2>13. Children</h2>
         <p>
-            Hailspire is made for players 13 and over and is not directed at children under 13. The game itself
-            collects nothing, and Striking Games does not knowingly receive information from children. If you
+            Hailspire is made for players 13 and over and is not directed at children under 13. The game asks no one
+            for a name, age or contact details, and Striking Games does not knowingly receive information from
+            children. If you
             think a child under 13 has played with Play Games or ads on, you can delete their Play Games data and
             advertising ID as described above, or contact us.
         </p>
 
-        <h2>13. Changes to This Policy</h2>
+        <h2>14. Changes to This Policy</h2>
         <p>
             If this policy changes, the new version will be posted on this page with a new date at the top.
         </p>
 
-        <h2>14. Contact</h2>
+        <h2>15. Contact</h2>
         <p>If you have questions about this policy, contact:</p>
         <p><strong>strikinggamesunity@gmail.com</strong></p>
     </section>
