@@ -29,6 +29,28 @@
     </header>
 
     <section class="hs-hero" id="hailspire" aria-label="Hailspire, out now on Google Play">
+      <video class="hs-hero__video" autoplay muted loop playsinline preload="auto" poster="assets/hailspire_hero_poster.jpg" aria-hidden="true">
+        <source src="assets/hailspire_hero_720.mp4" type="video/mp4" media="(max-width: 860px)" />
+        <source src="assets/hailspire_hero.mp4" type="video/mp4" />
+      </video>
+      <script>
+        // the loop starts as soon as it can (autoplay alone can be left waiting); anyone who asks for less motion gets
+        // its first frame, still
+        (function () {
+          var hv = document.querySelector(".hs-hero__video");
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            hv.removeAttribute("autoplay");
+            hv.pause();
+            return;
+          }
+          var go = function () {
+            var p = hv.play();
+            if (p && p.catch) p.catch(function () {});
+          };
+          if (hv.readyState >= 2) go();
+          else hv.addEventListener("canplay", go, { once: true });
+        })();
+      </script>
       <div class="hs-hero__inner">
         <img class="hs-hero__logo" src="assets/hailspire_logo.png" alt="Hailspire" />
         <p class="hs-hero__tagline"><span>Defend the tower.</span> <span>Hold the ground.</span></p>

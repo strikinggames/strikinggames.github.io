@@ -602,9 +602,31 @@ img {
   }
 }
 
+@media (max-width: 380px) {
+  .hs-play {
+    gap: 11px;
+    padding-right: 16px;
+  }
+
+  .hs-play__icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hs-play__text small {
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 340px) {
   .studio-bar__nav a[href="#meteor-strike"] {
     display: none;
+  }
+
+  .hs-play__text small {
+    white-space: normal;
   }
 }
 
@@ -631,15 +653,84 @@ img {
   box-shadow: 0 6px 22px rgba(255, 168, 64, 0.5);
 }
 
+/* The hero: the game playing behind the words (a muted loop of real play, its first frame the poster and the picture
+   for anyone who asks for less motion), darkened at the left and the foot so the words read over it. */
 .hs-hero {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: min(82vh, 760px);
   display: flex;
   align-items: flex-end;
+  background: #08121c url("assets/hailspire_hero_poster.jpg") 50% 65% / cover no-repeat;
+}
+
+.hs-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    linear-gradient(180deg, rgba(6, 12, 22, 0.15) 0%, rgba(6, 12, 22, 0.25) 45%, rgba(8, 18, 28, 0.96) 100%),
-    linear-gradient(90deg, rgba(6, 12, 22, 0.78) 0%, rgba(6, 12, 22, 0.2) 60%, rgba(6, 12, 22, 0) 100%),
-    url("assets/hailspire_hero.jpg") center 40% / cover no-repeat;
+    linear-gradient(180deg, rgba(6, 12, 22, 0.1) 0%, rgba(6, 12, 22, 0.15) 55%, rgba(8, 18, 28, 0.96) 100%),
+    linear-gradient(90deg, rgba(6, 12, 22, 0.72) 0%, rgba(6, 12, 22, 0.15) 55%, rgba(6, 12, 22, 0) 100%);
+}
+
+.hs-hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+
+/* A laptop's width: the words take more of the hero, so the picture's middle moves right and the paragraph narrows, keeping
+   the game's score popups clear of it. */
+@media (min-width: 861px) and (max-width: 1280px) {
+  .hs-hero__video {
+    object-position: 0% 65%;
+  }
+
+  .hs-hero__lead {
+    max-width: min(600px, 50vw);
+  }
+}
+
+/* A phone: the words cover the hero's whole width, so the game plays in a band at the top, fading into the dark, and the
+   words start a fixed way into its fade: the shots and the game's score popups stay above the logo on every phone. */
+@media (max-width: 860px) {
+  .hs-hero {
+    display: block;
+    min-height: 0;
+    background: #08121c;
+  }
+
+  .hs-hero__video {
+    position: relative;
+    display: block;
+    height: auto;
+    aspect-ratio: 1.15;
+    object-position: 62% 50%;
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  }
+
+  .hs-hero::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, 0.05) 0%, rgba(6, 12, 22, 0.1) 35%, rgba(8, 18, 28, 0.5) 55%, rgba(8, 18, 28, 0.9) 100%);
+  }
+
+  .hs-hero > .hs-hero__inner {
+    margin-top: -88px;
+    padding-top: 0;
+  }
+}
+
+/* a tablet held upright: a wider band, so the words and PLAY NOW stay on the first screen */
+@media (min-width: 600px) and (max-width: 860px) {
+  .hs-hero__video {
+    aspect-ratio: 1.6;
+  }
 }
 
 .hs-hero__inner {
