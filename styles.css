@@ -692,7 +692,7 @@ img {
     object-position: 0% 65%;
   }
 
-  .hs-hero__lead {
+  .hs-hero .hs-hero__lead {
     max-width: min(600px, 50vw);
   }
 }
