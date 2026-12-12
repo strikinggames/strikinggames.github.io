@@ -532,6 +532,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .studio-bar__name {
@@ -551,6 +552,83 @@ img {
 .studio-bar__nav a:hover,
 .studio-bar__nav a:focus-visible {
   color: var(--text-main);
+}
+
+.studio-bar__nav {
+  align-items: center;
+}
+
+.studio-bar__name,
+.studio-bar__nav a {
+  white-space: nowrap;
+}
+
+/* A phone's bar: the page opens on Hailspire, so its link gives way to Play now. */
+@media (max-width: 520px) {
+  .studio-bar__name {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+  }
+
+  .studio-bar__nav {
+    gap: 12px;
+  }
+
+  .studio-bar__nav a[href="#hailspire"] {
+    display: none;
+  }
+
+  .studio-bar__nav a.studio-bar__play {
+    padding: 0 13px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .studio-bar__name {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .studio-bar__nav {
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .studio-bar__nav a.studio-bar__play {
+    padding: 0 11px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 340px) {
+  .studio-bar__nav a[href="#meteor-strike"] {
+    display: none;
+  }
+}
+
+/* The bar's Play now: the store one tap away wherever the page is scrolled. */
+.studio-bar__nav a.studio-bar__play {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd47e, var(--hs-amber) 50%, #ffa040);
+  color: #1b1206;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(255, 168, 64, 0.3);
+}
+
+.studio-bar__nav a.studio-bar__play:hover,
+.studio-bar__nav a.studio-bar__play:focus-visible {
+  color: #1b1206;
+  box-shadow: 0 6px 22px rgba(255, 168, 64, 0.5);
 }
 
 .hs-hero {
@@ -604,6 +682,51 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
+}
+
+/* The hero's main action: the game's icon, PLAY NOW, and the store under it. */
+.hs-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 28px 10px 10px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffd47e, var(--hs-amber) 45%, #ffa040);
+  color: #1b1206;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(255, 160, 60, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hs-play:hover,
+.hs-play:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(255, 160, 60, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.hs-play__icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  box-shadow: 0 0 0 1px rgba(27, 18, 6, 0.25);
+}
+
+.hs-play__text {
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.hs-play__text small {
+  margin-top: 5px;
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(27, 18, 6, 0.72);
 }
 
 .hs-soon {
